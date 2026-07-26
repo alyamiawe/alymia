@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Labskin - About Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome CDN untuk Ikon Social Media -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  margin: 0; padding: 0;
+  background: #fff;
+  color: #111;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  background: #f5f0e6;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #111;
+  user-select: none;
+}
+
+ul.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+ul.nav-links li a {
+  text-decoration: none;
+  color: #111;
+  padding: 8px 5px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+  font-weight: 600;
+}
+
+ul.nav-links li a:hover {
+  background-color: #a9927d;
+  color: white;
+}
+
+ul.nav-links li a.active {
+  background-color: #7d6f5d;
+  color: white;
+}
+
+/* Hero Banner */
+.hero {
+  position: relative;
+  height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #111;
+  text-align: center;
+  padding: 0 20px;
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(0deg, #ffd3cd, #fbe8d3, #ebd7c1, #a9927d);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 700px;
+  z-index: 1;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+  color: #2b2520;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  font-weight: 400;
+  font-family: 'Poppins', sans-serif;
+  color: #3d332a;
+}
+
+.intro {
+  max-width: 900px;
+  margin: 50px auto 20px auto;
+  padding: 0 20px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+}
+
+.intro h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  color: #111;
+}
+
+.intro p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+/* Core Values Section dengan Animasi Pusingan 3D */
+.benefits {
+  max-width: 950px;
+  margin: 40px auto 100px auto;
+  padding: 0 20px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.benefits h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 50px;
+  color: #111;
+}
+
+/* Container untuk Perspektif 3D */
+.carousel-viewport {
+  perspective: 1000px;
+  width: 100%;
+  height: 380px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.carousel-spinner {
+  width: 260px;
+  height: 320px;
+  position: absolute;
+  transform-style: preserve-3d;
+  transition: transform 0.1s linear;
+}
+
+.benefit-card {
+  position: absolute;
+  width: 250px;
+  height: 300px;
+  left: 5px;
+  top: 10px;
+  background: #f5f0e6;
+  border-radius: 12px;
+  padding: 25px 15px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  backface-visibility: visible;
+  border: 1px solid #ebd7c1;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.benefit-card:hover {
+  border-color: #a9927d;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.benefit-card img {
+  margin-bottom: 15px;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.benefit-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #111;
+  font-weight: 700;
+}
+
+.benefit-card p {
+  font-size: 0.9rem;
+  color: #444;
+  font-weight: 400;
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* Kedudukan 3 kad dalam bulatan 3D (120 darjah setiap satu) */
+.benefit-card:nth-child(1) {
+  transform: rotateY(0deg) translateZ(220px);
+}
+.benefit-card:nth-child(2) {
+  transform: rotateY(120deg) translateZ(220px);
+}
+.benefit-card:nth-child(3) {
+  transform: rotateY(240deg) translateZ(220px);
+}
+
+/* Modal Styling */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.modal-content {
+  background-color: #f5f0e6;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 90%;
+  color: #111;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(-10px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: #7d6f5d;
+  color: white;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  line-height: 35px;
+  text-align: center;
+  user-select: none;
+}
+
+.close-btn:hover {
+  background: #a9927d;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+
+.modal-content p {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+  margin: 0;
+}
+
+/* === FOOTER STYLES (SERAGAM DENGAN HOME & PRODUCTS) === */
+footer {
+  background: #f5f0e6;
+  border-top: 1px solid #ddd;
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #111;
+  margin-bottom: 5px;
+}
+
+.footer-tagline {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.social-btn {
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7d6f5d;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.social-btn:hover {
+  background: #7d6f5d;
+  color: #fff;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+  .carousel-viewport {
+    height: 340px;
+  }
+  .carousel-spinner {
+    width: 220px;
+  }
+  .benefit-card {
+    width: 210px;
+    height: 280px;
+  }
+  .benefit-card:nth-child(1) { transform: rotateY(0deg) translateZ(160px); }
+  .benefit-card:nth-child(2) { transform: rotateY(120deg) translateZ(160px); }
+  .benefit-card:nth-child(3) { transform: rotateY(240deg) translateZ(160px); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Labskin</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="products.html">Products</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="animatedHero">
+  <div class="hero-content">
+    <h1>Our Story & Mission</h1>
+    <p>Connecting you with the purest eco-friendly skincare powered by Jeju Island’s natural resources.</p>
+  </div>
+</section>
+
+<section class="intro">
+  <h2>About Labskin</h2>
+  <p>Labskin brings you the natural goodness of Innisfree skincare. Formulated with Jeju Island's finest organic ingredients, we are dedicated to providing gentle, safe and glowing care for your skin.</p>
+</section>
+
+<section class="benefits">
+  <h2>Our Core Values</h2>
+  <div class="carousel-viewport" id="carouselViewport">
+    <div class="carousel-spinner" id="spinner">
+      <div class="benefit-card" data-modal="modal1">
+        <img src="img/cleanformula.jpg" alt="Clean Formulations" />
+        <h3>Clean & Safe Formulations</h3>
+        <p>We prioritize clean beauty by avoiding harmful chemicals.</p>
+      </div>
+      <div class="benefit-card" data-modal="modal2">
+        <img src="img/sustain.webp" alt="Sustainability" />
+        <h3>Sustainability First</h3>
+        <p>Ethically sourced botanicals and eco-conscious care for Jeju Island.</p>
+      </div>
+      <div class="benefit-card" data-modal="modal3">
+        <img src="img/radiant.jpg" alt="Radiant Confidence" />
+        <h3>Radiant Confidence</h3>
+        <p>Enhancing your natural radiance and boosting daily confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Modals -->
+<div id="modal1" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <h3>Clean & Safe Formulations</h3>
+    <p>We prioritize clean beauty by avoiding harmful chemicals. Every product is thoughtfully formulated to be gentle, safe for sensitive skin, and deeply nourishing through natural ingredients.</p>
+  </div>
+</div>
+
+<div id="modal2" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <h3>Sustainability First</h3>
+    <p>From recyclable containers to ethically sourced botanicals, we actively take steps to reduce our carbon footprint and preserve the natural ecosystem of Jeju Island.</p>
+  </div>
+</div>
+
+<div id="modal3" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <h3>Radiant Confidence</h3>
+    <p>We believe true beauty starts with healthy skin. Specially designed to enhance your natural radiance and boost your daily confidence.</p>
+  </div>
+</div>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">Labskin</div>
+    <div class="footer-tagline">Natural Botanical Care Inspired by Jeju</div>
+
+    <div class="social-icons">
+      <a href="https://www.instagram.com/innisfree_malaysia/" target="_blank" class="social-btn" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.tiktok.com/@innisfreemy" target="_blank" class="social-btn" title="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+      <a href="https://www.youtube.com/@innisfree_official" target="_blank" class="social-btn" title="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
+      <a href="https://www.facebook.com/innisfreeMYS" target="_blank" class="social-btn" title="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+    </div>
+
+    <div class="footer-copy">
+      &copy; 2026 Labskin x Innisfree Concept. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+// --- JAVASCRIPT ANIMASI GRADIENT HERO BANNER ---
+const hero = document.getElementById('animatedHero');
+let heroAngle = 0;
+
+function animateGradient() {
+  heroAngle = (heroAngle + 0.5) % 360;
+  hero.style.background = `linear-gradient(${heroAngle}deg, #ffd3cd, #fbe8d3, #ebd7c1, #a9927d)`;
+  requestAnimationFrame(animateGradient);
+}
+animateGradient();
+
+// --- JAVASCRIPT ANIMASI PUSINGAN 3D KAD CORE VALUES ---
+const spinner = document.getElementById('spinner');
+const viewport = document.getElementById('carouselViewport');
+let rotationAngle = 0;
+let isRotating = true;
+
+function rotateCarousel() {
+  if (isRotating) {
+    rotationAngle += 0.4; // Kelajuan pusingan kad
+    spinner.style.transform = `rotateY(${rotationAngle}deg)`;
+  }
+  requestAnimationFrame(rotateCarousel);
+}
+rotateCarousel();
+
+// Hentikan pusingan seketika apabila tetikus berada di atas kawasan kad
+viewport.addEventListener('mouseenter', () => isRotating = false);
+viewport.addEventListener('mouseleave', () => isRotating = true);
+
+// --- JAVASCRIPT UNTUK MODAL ---
+const benefitCards = document.querySelectorAll('.benefit-card');
+const modals = document.querySelectorAll('.modal');
+const closeButtons = document.querySelectorAll('.close-btn');
+
+benefitCards.forEach(card => {
+  card.addEventListener('click', () => {
+    const modalId = card.getAttribute('data-modal');
+    const modal = document.getElementById(modalId);
+    if (modal) modal.style.display = 'flex';
+  });
+});
+
+closeButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.parentElement.parentElement.style.display = 'none';
+  });
+});
+
+modals.forEach(modal => {
+  modal.addEventListener('click', e => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Labskin - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome CDN untuk Ikon Social Media -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  margin: 0; 
+  padding: 0;
+  background: #fff;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  background: #f5f0e6;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #111;
+  user-select: none;
+}
+
+ul.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+ul.nav-links li a {
+  text-decoration: none;
+  color: #111;
+  padding: 8px 5px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+  font-weight: 600;
+}
+
+ul.nav-links li a:hover {
+  background-color: #a9927d;
+  color: white;
+}
+
+ul.nav-links li a.active {
+  background-color: #7d6f5d;
+  color: white;
+}
+
+.hero {
+  position: relative;
+  height: 450px;
+  background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding: 0 20px;
+  font-family: 'Playfair Display', serif;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+  position: relative;
+  max-width: 700px;
+  z-index: 1;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+  font-weight: 400;
+}
+
+.btn {
+  background-color: #a9927d;
+  color: white;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #7d6f5d;
+}
+
+.intro {
+  max-width: 900px;
+  margin: 50px auto 20px auto;
+  padding: 0 20px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+}
+
+.intro p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.benefits {
+  max-width: 900px;
+  margin: 40px auto 80px auto;
+  padding: 0 20px;
+  text-align: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.benefits h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  margin-bottom: 30px;
+  color: #111;
+}
+
+.benefits-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.benefit-card {
+  width: 250px;
+  background: #f5f0e6;
+  border-radius: 12px;
+  padding: 25px 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.benefit-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.benefit-card img {
+  margin-bottom: 15px;
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.benefit-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #111;
+  font-weight: 700;
+}
+
+.benefit-card p {
+  font-size: 0.95rem;
+  color: #444;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.modal-content {
+  background-color: #f5f0e6;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 700px;
+  width: 90%;
+  color: #111;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: translateY(-10px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: #7d6f5d;
+  color: white;
+  border: none;
+  font-size: 18px;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  line-height: 35px;
+  text-align: center;
+  user-select: none;
+}
+
+.close-btn:hover {
+  background: #a9927d;
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+}
+
+.modal-content ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.modal-content ul li {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+.modal-content ul li img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 12px;
+}
+
+/* === FOOTER STYLES (DIPADANKAN DENGAN PRODUCTS PAGE) === */
+footer {
+  background: #f5f0e6;
+  border-top: 1px solid #ddd;
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #111;
+  margin-bottom: 5px;
+}
+
+.footer-tagline {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.social-btn {
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7d6f5d;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.social-btn:hover {
+  background: #7d6f5d;
+  color: #fff;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+  .benefits-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .benefit-card {
+    width: 80%;
+    max-width: 300px;
+  }
+  .modal-content ul li img {
+    width: 80px;
+    height: 80px;
+  }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Labskin</div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="products.html">Products</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Discover Pure Beauty</h1>
+    <p>Experience natural skincare with Innisfree products made from Jeju Island’s finest ingredients.</p>
+    <a href="about.html" class="btn">Learn More</a>
+  </div>
+</section>
+
+<section class="intro">
+  <p>Labskin brings you the best of Innisfree skincare - natural, effective, and gentle. Let your skin glow with the power of nature.</p>
+</section>
+
+<section class="benefits">
+  <h2>What You Can Achieve</h2>
+  <div class="benefits-container">
+    <div class="benefit-card" data-modal="modal1">
+      <img src="img/firm.jpg" alt="Firm & Elastic Skin" />
+      <h3>Firm & Elastic Skin</h3>
+      <p>Helps to maintain skin's natural elasticity and firmness.</p>
+    </div>
+    <div class="benefit-card" data-modal="modal2">
+      <img src="img/brighter.webp" alt="Brighter & Radiant" />
+      <h3>Brighter & Radiant</h3>
+      <p>Enhances skin brightness and gives a radiant glow.</p>
+    </div>
+    <div class="benefit-card" data-modal="modal3">
+      <img src="img/oil.jpg" alt="Oil Control" />
+      <h3>Oil Control</h3>
+      <p>Balances oil production and prevents shine.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Modals -->
+<div id="modal1" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <h3>Skincare for Firm & Elastic Skin</h3>
+    <ul>
+      <li><img src="img/orchid.jpg" alt="Orchid Enriched Cream" />Innisfree Orchid Enriched Cream</li>
+      <li><img src="img/tea.jpg" alt="Green Tea Seed Serum" />Innisfree Green Tea Seed Serum</li>
+      <li><img src="img/pomegranate.jpg" alt="Jeju Pomegranate Revitalizing Cream" />Innisfree Jeju Pomegranate Revitalizing Cream</li>
+    </ul>
+  </div>
+</div>
+
+<div id="modal2" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <h3>Skincare for Brighter & Radiant Skin</h3>
+    <ul>
+      <li><img src="img/blossom.jpg" alt="Jeju Cherry Blossom Tone-up Cream" />Innisfree Jeju Cherry Blossom Tone-up Cream</li>
+      <li><img src="img/vc.jpg" alt="Vitamin C Green Tea Enzyme Brightening Serum" />Innisfree Vitamin C Green Tea Enzyme Brightening Serum</li>
+      <li><img src="img/whitening.jpg" alt="Brightening Pore Serum" />Innisfree Brightening Pore Serum</li>
+    </ul>
+  </div>
+</div>
+
+<div id="modal3" class="modal">
+  <div class="modal-content">
+    <button class="close-btn">&times;</button>
+    <h3>Skincare for Oil Control</h3>
+    <ul>
+      <li><img src="img/clay.webp" alt="Volcanic Pore Clay Mask" />Innisfree Volcanic Pore Clay Mask</li>
+      <li><img src="img/sebum.jpg" alt="No Sebum Mineral Powder" />Innisfree No Sebum Mineral Powder</li>
+      <li><img src="img/tea_lotion.jpg" alt="Green Tea Balancing Lotion" />Innisfree Green Tea Balancing Lotion</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER SECTION (SERAGAM DENGAN PRODUCTS PAGE) -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">Labskin</div>
+    <div class="footer-tagline">Natural Botanical Care Inspired by Jeju</div>
+
+    <div class="social-icons">
+      <a href="https://www.instagram.com/innisfree_malaysia/" target="_blank" class="social-btn" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.tiktok.com/@innisfreemy" target="_blank" class="social-btn" title="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+      <a href="https://www.youtube.com/@innisfree_official" target="_blank" class="social-btn" title="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
+      <a href="https://www.facebook.com/innisfreeMYS" target="_blank" class="social-btn" title="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+    </div>
+
+    <div class="footer-copy">
+      &copy; 2026 Labskin x Innisfree Concept. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+const benefitCards = document.querySelectorAll('.benefit-card');
+const modals = document.querySelectorAll('.modal');
+const closeButtons = document.querySelectorAll('.close-btn');
+
+benefitCards.forEach(card => {
+  card.addEventListener('click', () => {
+    const modalId = card.getAttribute('data-modal');
+    const modal = document.getElementById(modalId);
+    if (modal) modal.style.display = 'flex';
+  });
+});
+
+closeButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.parentElement.parentElement.style.display = 'none';
+  });
+});
+
+modals.forEach(modal => {
+  modal.addEventListener('click', e => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  });
+});
+</script>
+
+</body>
+</html>

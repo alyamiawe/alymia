@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Labskin - Products</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome CDN untuk Ikon Social Media & Bintang -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* === GLOBAL STYLES === */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 300;
+  margin: 0; 
+  padding: 0;
+  background: #fff;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* === NAVIGATION BAR === */
+nav {
+  position: sticky;
+  top: 0;
+  background: #f5f0e6;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  z-index: 1000;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #111;
+  user-select: none;
+}
+
+ul.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+ul.nav-links li a {
+  text-decoration: none;
+  color: #111;
+  padding: 8px 5px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  user-select: none;
+  font-weight: 600;
+}
+
+ul.nav-links li a:hover {
+  background-color: #a9927d;
+  color: white;
+}
+
+ul.nav-links li a.active {
+  background-color: #7d6f5d;
+  color: white;
+}
+
+/* === HERO BANNER === */
+.hero-products {
+  background: #f5f0e6;
+  padding: 50px 20px 30px 20px;
+  text-align: center;
+}
+
+.hero-content-products {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero-content-products h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #111;
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.hero-content-products p {
+  font-size: 1.1rem;
+  color: #444;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* === WONYOUNG TIPS SECTION === */
+.ambassador-section {
+  background: #fff;
+  padding: 50px 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.ambassador-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ambassador-profile {
+  text-align: center;
+  flex: 1;
+  min-width: 250px;
+}
+
+.ambassador-img-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.ambassador-img {
+  width: 210px;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.ambassador-badge {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #7d6f5d;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.ambassador-profile h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: #111;
+  margin: 20px 0 8px 0;
+  font-weight: 700;
+}
+
+.ambassador-quote {
+  font-style: italic;
+  color: #555;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.routine-container {
+  flex: 1.5;
+  min-width: 280px;
+}
+
+.routine-container h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  color: #111;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.routine-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.step-card {
+  background: #f5f0e6;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border-left: 4px solid #7d6f5d;
+}
+
+.step-number {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #7d6f5d;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.step-card h4 {
+  margin: 4px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: #111;
+  font-weight: 700;
+}
+
+.step-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #444;
+  line-height: 1.4;
+}
+
+/* === PRODUCTS CATALOG === */
+.products-container {
+  max-width: 900px;
+  margin: 50px auto 80px auto;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.section-title {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 25px;
+}
+
+/* Filter Menu */
+.filter-menu {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: #f5f0e6;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #111;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  background: #7d6f5d;
+  color: #fff;
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.product-card {
+  background: #f5f0e6;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.12);
+}
+
+.badge-ambassador {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #ffffff;
+  color: #d6486c;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.product-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.product-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin: 6px 0 4px 0;
+  color: #111;
+}
+
+.product-category {
+  font-size: 0.75rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.product-price {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #7d6f5d;
+  margin-bottom: 12px;
+}
+
+/* Star Rating Button Area */
+.rating-box {
+  background: #fff;
+  padding: 8px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.star-btn {
+  background: none;
+  border: none;
+  color: #ddd;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+  padding: 0 2px;
+}
+
+.star-btn:hover,
+.star-btn.active {
+  color: #f39c12;
+  transform: scale(1.15);
+}
+
+/* === FOOTER === */
+footer {
+  background: #f5f0e6;
+  border-top: 1px solid #ddd;
+  padding: 30px 20px;
+  text-align: center;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.footer-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #111;
+  margin-bottom: 5px;
+}
+
+.footer-tagline {
+  font-size: 0.85rem;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.social-btn {
+  width: 36px;
+  height: 36px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7d6f5d;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.social-btn:hover {
+  background: #7d6f5d;
+  color: #fff;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .hero-content-products h1 { font-size: 2rem; }
+  .ambassador-container { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav>
+  <div class="logo">Labskin</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="products.html" class="active">Products</a></li>
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero-products">
+  <div class="hero-content-products">
+    <h1>Explore Our Range</h1>
+    <p>Discover natural skincare infused with Jeju Island's finest botanicals.</p>
+  </div>
+</section>
+
+<!-- Ambassador Tips Section -->
+<section class="ambassador-section">
+  <div class="ambassador-container">
+    <div class="ambassador-profile">
+      <div class="ambassador-img-wrapper">
+        <img src="img/wony.jpg" alt="Wonyoung Ambassador" class="ambassador-img" />
+        <span class="ambassador-badge">Brand Muse</span>
+      </div>
+      <h2>Wonyoung Jang</h2>
+      <p class="ambassador-quote">
+        "Hydration is key! Here are my personal daily steps for healthy, glowing skin."
+      </p>
+    </div>
+
+    <div class="routine-container">
+      <h3>Wonyoung's Skincare Routine</h3>
+      <div class="routine-steps">
+        <div class="step-card">
+          <div class="step-number">STEP 01 — HYDRATION</div>
+          <h4>Green Tea Seed Hyaluronic Serum</h4>
+          <p>Apply right after cleansing on damp skin to instantly restore moisture and lock it in all day.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">STEP 02 — PORE CARE</div>
+          <h4>Super Volcanic Pore Clay Mask 2X</h4>
+          <p>Use twice a week to absorb excess oil, clear out pores, and keep skin texture smooth.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">STEP 03 — GLASS SKIN GLOW</div>
+          <h4>Jeju Cherry Blossom Jelly Cream</h4>
+          <p>Layer this lightweight gel cream for a dewy finish without feeling greasy or heavy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products Catalog Section -->
+<section class="products-container">
+  <h2 class="section-title">Shop Collection</h2>
+
+  <div class="filter-menu">
+    <button class="filter-btn active" data-filter="all">All Products</button>
+    <button class="filter-btn" data-filter="cleanser">Cleansers</button>
+    <button class="filter-btn" data-filter="serum">Serums</button>
+    <button class="filter-btn" data-filter="cream">Moisturizers</button>
+    <button class="filter-btn" data-filter="mask">Masks</button>
+  </div>
+
+  <div class="product-grid">
+    <!-- Product 1 -->
+    <div class="product-card" data-category="serum">
+      <span class="badge-ambassador">Wonyoung's Pick ♥</span>
+      <img src="img/ijo.webp" alt="Green Tea Serum" />
+      <div class="product-category">Serum</div>
+      <h3>Green Tea Seed Serum</h3>
+      <div class="product-price">RM 118.00</div>
+      <div class="rating-box">
+        <button class="star-btn" title="1 Star"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="2 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="3 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="4 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="5 Stars"><i class="fa-solid fa-star"></i></button>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card" data-category="cream">
+      <span class="badge-ambassador">Wonyoung's Pick ♥</span>
+      <img src="img/cherry.jpg" alt="Cherry Blossom Cream" />
+      <div class="product-category">Moisturizer</div>
+      <h3>Cherry Blossom Jelly Cream</h3>
+      <div class="product-price">RM 95.00</div>
+      <div class="rating-box">
+        <button class="star-btn" title="1 Star"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="2 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="3 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="4 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="5 Stars"><i class="fa-solid fa-star"></i></button>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card" data-category="mask">
+      <span class="badge-ambassador">Wonyoung's Pick ♥</span>
+      <img src="img/volca.jpg" alt="Volcanic Clay Mask" />
+      <div class="product-category">Mask</div>
+      <h3>Super Volcanic Clay Mask</h3>
+      <div class="product-price">RM 68.00</div>
+      <div class="rating-box">
+        <button class="star-btn" title="1 Star"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="2 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="3 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="4 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="5 Stars"><i class="fa-solid fa-star"></i></button>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card" data-category="cleanser">
+      <img src="img/amino.jpg" alt="Green Tea Foam" />
+      <div class="product-category">Cleanser</div>
+      <h3>Green Tea Amino Foam</h3>
+      <div class="product-price">RM 48.00</div>
+      <div class="rating-box">
+        <button class="star-btn" title="1 Star"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="2 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="3 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="4 Stars"><i class="fa-solid fa-star"></i></button>
+        <button class="star-btn" title="5 Stars"><i class="fa-solid fa-star"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-content">
+    <div class="footer-logo">Labskin</div>
+    <div class="footer-tagline">Natural Botanical Care Inspired by Jeju</div>
+
+    <div class="social-icons">
+      <a href="https://www.instagram.com/innisfree_malaysia/" target="_blank" class="social-btn" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://www.tiktok.com/@innisfreemy" target="_blank" class="social-btn" title="TikTok">
+        <i class="fa-brands fa-tiktok"></i>
+      </a>
+      <a href="https://www.youtube.com/@innisfree_official" target="_blank" class="social-btn" title="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
+      <a href="https://www.facebook.com/innisfreeMYS" target="_blank" class="social-btn" title="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+    </div>
+
+    <div class="footer-copy">
+      &copy; 2026 Labskin x Innisfree Concept. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+// Filter System
+const filterButtons = document.querySelectorAll('.filter-btn');
+const productCards = document.querySelectorAll('.product-card');
+
+filterButtons.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterButtons.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filterValue = btn.getAttribute('data-filter');
+
+    productCards.forEach(card => {
+      if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+        card.style.display = 'flex';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  });
+});
+
+// Interactive Star Rating System
+document.querySelectorAll('.rating-box').forEach(box => {
+  const stars = box.querySelectorAll('.star-btn');
+  stars.forEach((star, index) => {
+    star.addEventListener('click', () => {
+      stars.forEach((s, i) => {
+        if (i <= index) {
+          s.classList.add('active');
+        } else {
+          s.classList.remove('active');
+        }
+      });
+    });
+  });
+});
+</script>
+
+</body>
+</html>
